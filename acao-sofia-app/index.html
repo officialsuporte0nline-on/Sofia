@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ajude a Sofia Di Santi — pré-visualização</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --background:#fff9f3; --background-secondary:#fff3ea; --surface:#ffffff; --surface-soft:#fffaf7;
+  --text-primary:#102044; --text-secondary:#667085; --text-light:#ffffff;
+  --coral:#ff5b5f; --orange:#ff8a1f; --magenta:#e93f8f; --purple:#7c3aed;
+  --available:#16a34a; --available-hover:#15803d; --available-soft:#dcfce7;
+  --reserved:#f59e0b; --reserved-hover:#d97706; --reserved-soft:#fef3c7;
+  --paid:#dc2626; --paid-soft:#fee2e2; --focus:#2563eb; --border:#f1e5dc;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--background);color:var(--text-primary);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,.font-display{font-family:Manrope,Inter,sans-serif;}
+.cta{background:linear-gradient(135deg,#ff8a1f 0%,#e93f8f 52%,#7c3aed 100%);color:#fff;border:none;font-weight:700;border-radius:999px;cursor:pointer;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px;}
+header{position:sticky;top:0;z-index:20;background:rgba(255,249,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+header .row{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1160px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;}
+.btn-header{padding:10px 18px;font-size:14px;}
+.hero{position:relative;overflow:hidden;padding:56px 20px 70px;text-align:center;}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.28;pointer-events:none;animation:drift 14s ease-in-out infinite;}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(2%,-3%) scale(1.05);}}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--text-secondary);letter-spacing:.02em;}
+h1.title{font-size:44px;font-weight:800;line-height:1.08;max-width:520px;margin:20px auto 0;}
+.desc{max-width:440px;margin:18px auto 0;color:var(--text-secondary);font-size:17px;line-height:1.6;}
+.emph{max-width:440px;margin:14px auto 0;font-weight:600;}
+.price-card{display:inline-block;margin-top:26px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px 22px;font-weight:800;font-size:19px;box-shadow:0 1px 3px rgba(16,32,68,.05);}
+.cta-main{margin-top:30px;padding:16px 32px;font-size:16px;box-shadow:0 8px 24px rgba(233,63,143,.25);animation:pulse 2.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,63,143,.35);}50%{box-shadow:0 0 0 10px rgba(233,63,143,0);}}
+.sub{margin-top:16px;font-size:14px;color:var(--text-secondary);}
+.section{padding:0 20px;margin-top:44px;}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1160px;margin:0 auto;}
+@media(min-width:900px){.cards{grid-template-columns:repeat(4,1fr);}}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 2px rgba(16,32,68,.04);transition:transform .2s;}
+.card:hover{transform:translateY(-2px);}
+.card .icon{font-size:22px;}
+.card .label{font-size:13px;color:var(--text-secondary);margin:0;}
+.card .value{font-size:19px;font-weight:800;margin:2px 0 0;}
+.progress-box{max-width:1160px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 1px 3px rgba(16,32,68,.05);}
+.progress-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:16px;}
+.progress-top .amount-label{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-secondary);letter-spacing:.04em;}
+.progress-top .amount{font-size:30px;font-weight:800;margin:2px 0 0;}
+.bar{height:12px;width:100%;border-radius:999px;overflow:hidden;background:var(--background-secondary);display:flex;}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--text-secondary);}
+.legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;}
+.grid-box{max-width:1160px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 20px;box-shadow:0 1px 3px rgba(16,32,68,.05);}
+.grid-box h2{text-align:center;font-size:26px;font-weight:800;margin:0 0 8px;}
+.grid-box .grid-desc{text-align:center;color:var(--text-secondary);max-width:420px;margin:0 auto 20px;font-size:15px;}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.filter-btn{border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--text-secondary);cursor:pointer;}
+.filter-btn.active{border-color:transparent;color:#fff;background:linear-gradient(135deg,#ff8a1f,#e93f8f,#7c3aed);}
+.numgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+@media(min-width:640px){.numgrid{grid-template-columns:repeat(8,1fr);}}
+@media(min-width:1024px){.numgrid{grid-template-columns:repeat(10,1fr);}}
+.num{position:relative;height:44px;border-radius:12px;border:none;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s;}
+.num:active{transform:scale(.9);}
+.num.available{background:var(--available);color:#fff;}
+.num.available:hover{background:var(--available-hover);transform:translateY(-2px);}
+.num.reserved{background:var(--reserved-soft);color:var(--text-primary);border:1px solid var(--reserved);cursor:not-allowed;}
+.num.paid{background:var(--paid);color:#fff;cursor:not-allowed;}
+.num .tag{position:absolute;top:-6px;right:-6px;font-size:10px;}
+.steps{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+@media(min-width:700px){.steps{flex-direction:row;}}
+.step{flex:1;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 2px rgba(16,32,68,.04);}
+@media(min-width:700px){.step{flex-direction:column;align-items:center;text-align:center;}}
+.step .num-icon{width:42px;height:42px;border-radius:50%;background:var(--background-secondary);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.step .stepno{font-size:12px;font-weight:700;color:var(--purple);margin:0 0 2px;}
+.step p.txt{margin:0;font-weight:600;font-size:14px;}
+.transp{max-width:1160px;margin:0 auto;background:var(--surface-soft);border:1px solid var(--border);border-radius:24px;padding:22px;}
+.transp h2{font-size:20px;font-weight:800;margin:0;}
+.transp ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+.transp li{display:flex;gap:8px;font-size:14px;color:var(--text-secondary);}
+.transp li:before{content:"•";color:var(--purple);}
+footer{text-align:center;padding:44px 20px 120px;color:var(--text-secondary);font-size:13px;}
+footer p{margin:4px 0;}
+.resv-card{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(16,32,68,.1);z-index:50;display:none;}
+@media(min-width:640px){.resv-card{left:auto;right:24px;bottom:24px;width:340px;border:1px solid var(--border);border-radius:24px;}}
+.resv-card.show{display:block;}
+.resv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;}
+.resv-timer{font-family:Manrope,sans-serif;font-weight:800;font-size:24px;color:var(--purple);}
+.resv-timer.warn{color:var(--reserved);}
+.resv-timer.urgent{color:var(--coral);}
+.resv-bar{height:6px;border-radius:999px;background:var(--background-secondary);overflow:hidden;margin-top:8px;}
+.resv-bar-fill{height:100%;background:var(--purple);transition:width 1s linear;}
+.resv-actions{display:flex;gap:8px;margin-top:12px;}
+.resv-actions button{flex:1;border-radius:999px;padding:10px;font-size:13px;font-weight:700;border:1px solid var(--border);background:var(--surface-soft);cursor:pointer;}
+.resv-actions .primary{border:none;}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--available-soft);border:1px solid var(--available);color:var(--text-primary);padding:10px 18px;border-radius:14px;font-size:13px;font-weight:600;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.08);opacity:0;transition:opacity .2s;}
+.toast.show{opacity:1;}
+.note{max-width:1160px;margin:36px auto 0;text-align:center;font-size:12px;color:var(--text-secondary);background:#fff3ea;border:1px dashed var(--border);border-radius:14px;padding:10px 16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div class="brand">💛 Ação Solidária</div>
+    <button class="cta btn-header" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Escolher número</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob" style="width:280px;height:280px;top:-90px;right:-60px;background:radial-gradient(circle,var(--magenta),transparent 70%);"></div>
+  <div class="blob" style="width:320px;height:320px;bottom:-100px;left:-80px;background:radial-gradient(circle,var(--purple),transparent 70%);animation-delay:-6s;"></div>
+  <span class="badge">💛 AÇÃO SOLIDÁRIA • CURITIBA</span>
+  <h1 class="title">Ajude a Sofia Di Santi</h1>
+  <p class="desc">Sofia sofreu um acidente de moto e esta ação foi criada para ajudar com os prejuízos deixados por esse momento.</p>
+  <p class="emph">Um pequeno gesto pode ajudar a Sofia a superar os prejuízos deixados pelo acidente.</p>
+  <div class="price-card">Com apenas R$ 15, você já pode ajudar.</div><br/>
+  <button class="cta cta-main" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Escolher meu número e ajudar</button>
+  <p class="sub">Prêmio de R$ 250 • Sorteio após todos os números serem pagos</p>
+</section>
+
+<section class="section">
+  <div class="cards">
+    <div class="card"><span class="icon">💰</span><div><p class="label">Valor por número</p><p class="value">R$ 15</p></div></div>
+    <div class="card"><span class="icon">🏆</span><div><p class="label">Prêmio do sorteio</p><p class="value">R$ 250</p></div></div>
+    <div class="card"><span class="icon">🔢</span><div><p class="label">Total de números</p><p class="value">100</p></div></div>
+    <div class="card"><span class="icon">⏱️</span><div><p class="label">Tempo de reserva</p><p class="value">15 minutos</p></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="progress-box">
+    <div class="progress-top">
+      <div><p class="amount-label">Valor confirmado arrecadado</p><p class="amount" id="amount">R$ 0</p></div>
+      <p id="counts" style="font-size:13px;color:var(--text-secondary);margin:0;"></p>
+    </div>
+    <div class="bar"><div id="bar-available" style="height:100%;background:var(--available);"></div><div id="bar-reserved" style="height:100%;background:var(--reserved);"></div><div id="bar-paid" style="height:100%;background:var(--paid);"></div></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--available);"></span>Disponíveis</span>
+      <span><span class="dot" style="background:var(--reserved);"></span>Reservados</span>
+      <span><span class="dot" style="background:var(--paid);"></span>Pagos</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="grid">
+  <div class="grid-box">
+    <h2>Escolha seu número</h2>
+    <p class="grid-desc">Selecione um número disponível. Ele ficará reservado por 15 minutos enquanto você realiza o Pix.</p>
+    <div class="filters">
+      <button class="filter-btn active" data-f="all">Todos</button>
+      <button class="filter-btn" data-f="available">Disponíveis</button>
+      <button class="filter-btn" data-f="reserved">Reservados</button>
+      <button class="filter-btn" data-f="paid">Pagos</button>
+    </div>
+    <div class="numgrid" id="numgrid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="steps">
+    <div class="step"><span class="num-icon">👆</span><div><p class="stepno">Passo 1</p><p class="txt">Escolha um número disponível.</p></div></div>
+    <div class="step"><span class="num-icon">💬</span><div><p class="stepno">Passo 2</p><p class="txt">Solicite o Pix pelo WhatsApp.</p></div></div>
+    <div class="step"><span class="num-icon">✅</span><div><p class="stepno">Passo 3</p><p class="txt">Envie o comprovante para confirmar.</p></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="transp">
+    <h2>Como funciona o sorteio?</h2>
+    <ul>
+      <li>Cada número custa R$ 15.</li>
+      <li>O prêmio é de R$ 250.</li>
+      <li>O número fica reservado por 15 minutos.</li>
+      <li>Somente pagamentos confirmados ficam vermelhos.</li>
+      <li>Reservas não pagas voltam a ficar disponíveis.</li>
+      <li>O sorteio acontece após todos os números serem pagos.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="note">Pré-visualização estática só para mostrar o visual — aqui a reserva, o cronômetro e o WhatsApp são simulados no navegador, sem tocar em banco de dados real.</div>
+
+<footer>
+  <div>💛</div>
+  <p>Ação criada para ajudar Sofia Di Santi com os prejuízos causados pelo acidente.</p>
+  <p>Curitiba • Compartilhe esta ação com pessoas próximas.</p>
+</footer>
+
+<div class="resv-card" id="resvCard">
+  <p style="margin:0;font-weight:700;font-size:14px;">Seu número está reservado</p>
+  <div class="resv-top">
+    <div>
+      <p style="margin:0;font-size:12px;color:var(--text-secondary);">Número <b id="resvNum" style="color:var(--text-primary);"></b> • Código <b id="resvCode" style="color:var(--text-primary);"></b></p>
+      <p style="margin:0;font-size:12px;color:var(--text-secondary);">Valor: R$ 15</p>
+    </div>
+    <div class="resv-timer" id="resvTimer">15:00</div>
+  </div>
+  <div class="resv-bar"><div class="resv-bar-fill" id="resvBarFill" style="width:100%;"></div></div>
+  <div class="resv-actions">
+    <button class="primary cta" id="resvWhats">Abrir WhatsApp novamente</button>
+    <button id="resvCopy">Copiar mensagem</button>
+  </div>
+  <button style="margin-top:10px;width:100%;background:none;border:none;font-size:12px;color:var(--text-secondary);text-decoration:underline;cursor:pointer;" id="resvRelease">Liberar meu número</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOTAL = 100;
+let state = [];
+for (let i=1;i<=TOTAL;i++){ state.push({n:i, status:'available'}); }
+// todos os 100 números começam disponíveis para a rifa
+
+let filter='all';
+let myReservation=null;
+let timerInterval=null;
+
+function fmt(n){ return String(n).padStart(2,'0'); }
+
+function render(){
+  const grid=document.getElementById('numgrid');
+  grid.innerHTML='';
+  state.filter(s=> filter==='all' || s.status===filter).forEach(s=>{
+    const b=document.createElement('button');
+    b.className='num '+s.status;
+    b.textContent=fmt(s.n);
+    b.setAttribute('aria-label','Número '+fmt(s.n)+' '+(s.status==='available'?'disponível':s.status==='reserved'?'reservado':'pago'));
+    if(s.status==='reserved'){ const t=document.createElement('span'); t.className='tag'; t.textContent='🕒'; b.appendChild(t); }
+    if(s.status==='paid'){ const t=document.createElement('span'); t.className='tag'; t.textContent='✓'; b.appendChild(t); }
+    if(s.status==='available'){ b.onclick=()=>reserve(s.n); }
+    grid.appendChild(b);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const paid=state.filter(s=>s.status==='paid').length;
+  const reserved=state.filter(s=>s.status==='reserved').length;
+  const available=TOTAL-paid-reserved;
+  document.getElementById('amount').textContent='R$ '+(paid*15).toLocaleString('pt-BR');
+  document.getElementById('counts').textContent=paid+' pagos • '+reserved+' reservados • '+available+' disponíveis';
+  document.getElementById('bar-available').style.width=(available/TOTAL*100)+'%';
+  document.getElementById('bar-reserved').style.width=(reserved/TOTAL*100)+'%';
+  document.getElementById('bar-paid').style.width=(paid/TOTAL*100)+'%';
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function reserve(n){
+  if(myReservation){ showToast('Você já tem um número reservado.'); return; }
+  const item=state.find(s=>s.n===n);
+  item.status='reserved';
+  render();
+  const code='SF-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const until=Date.now()+15*60*1000;
+  myReservation={n,code,until};
+  document.getElementById('resvNum').textContent=fmt(n);
+  document.getElementById('resvCode').textContent=code;
+  document.getElementById('resvCard').classList.add('show');
+  showToast('Número reservado por 15 minutos.');
+  startTimer();
+  const msg=`Olá! Quero garantir minha participação no sorteio e contribuir com a ação da Sofia.\n\nReservei o número ${fmt(n)} por 15 minutos.\nCódigo da reserva: ${code}\n\nPode me enviar a chave PIX para realizar o pagamento de R$ 15?\n\nApós o pagamento, vou enviar o comprovante por aqui para confirmar meu número.`;
+  const waUrl='https://wa.me/5541996569894?text='+encodeURIComponent(msg);
+  document.getElementById('resvWhats').onclick=()=>window.open(waUrl,'_blank');
+  document.getElementById('resvCopy').onclick=()=>{ navigator.clipboard.writeText(msg).then(()=>showToast('Mensagem copiada.')); };
+  document.getElementById('resvRelease').onclick=()=>{
+    if(confirm('Deseja liberar o número '+fmt(n)+' para outra pessoa?')){ release(); }
+  };
+  // vai direto pro WhatsApp assim que reserva, sem precisar clicar em outro botão
+  window.open(waUrl,'_blank');
+}
+
+function release(){
+  if(!myReservation) return;
+  const item=state.find(s=>s.n===myReservation.n);
+  item.status='available';
+  myReservation=null;
+  clearInterval(timerInterval);
+  document.getElementById('resvCard').classList.remove('show');
+  render();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(!myReservation) return;
+    const secs=Math.max(0,Math.round((myReservation.until-Date.now())/1000));
+    const m=String(Math.floor(secs/60)).padStart(2,'0');
+    const s=String(secs%60).padStart(2,'0');
+    const el=document.getElementById('resvTimer');
+    el.textContent=m+':'+s;
+    el.className='resv-timer'+(secs<=120?' urgent':secs<=300?' warn':'');
+    document.getElementById('resvBarFill').style.width=Math.max(2,secs/900*100)+'%';
+    if(secs<=0){
+      showToast('O prazo terminou e o número voltou a ficar disponível.');
+      release();
+    }
+  },1000);
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    filter=btn.dataset.f;
+    render();
+  };
+});
+
+render();
+</script>
+
+</body>
+</html>
